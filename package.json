@@ -1,0 +1,40 @@
+{
+  "name": "umi-plugin-openapi-client-axios",
+  "version": "0.0.1",
+  "author": "zengchaoming <997763513@qq.com>",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "main": "dist/cjs/index.js",
+  "types": "dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/cjs/index.d.ts",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./client": {
+      "types": "./dist/cjs/client.d.ts",
+      "require": "./dist/cjs/client.js",
+      "default": "./dist/cjs/client.js"
+    }
+  },
+  "scripts": {
+    "dev": "father dev",
+    "build": "father build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "openapi-client-axios": "^7.9.1",
+    "openapi-client-axios-typegen": "^7.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.15.11",
+    "axios": "^1.7.0",
+    "father": "^4.1.8",
+    "typescript": "^5.0.3",
+    "umi": "^4.7.50",
+    "vitest": "^3.0.0"
+  }
+}
