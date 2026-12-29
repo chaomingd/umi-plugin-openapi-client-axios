@@ -12,7 +12,8 @@
   ],
   "bin": {
     "openapi-client-axios": "bin/openapi-client.js",
-    "openapi-client": "bin/openapi-client.js"
+    "openapi-client": "bin/openapi-client.js",
+    "ocapi": "bin/openapi-client.js"
   },
   "main": "dist/cjs/index.js",
   "types": "dist/cjs/index.d.ts",
@@ -53,5 +54,6 @@
     "jest-environment-jsdom": "^29",
     "typescript": "^5.0.3",
     "umi": "^4.7.50"
-  }
+  },
+  "description": "umi4 插件 + 独立 CLI：OpenAPI 接口文档下载/转换/类型生成与 openapi-client-axios 客户端工厂"
 }
