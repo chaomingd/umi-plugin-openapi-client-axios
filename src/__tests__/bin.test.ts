@@ -5,6 +5,8 @@ import { join } from 'path';
 import { parseCliArgs } from '../bin';
 
 const BIN = join(__dirname, '../../bin/openapi-client.js');
+// e2e 依赖 dist 构建产物；fresh clone 未 build 时跳过并在 jest 汇总中可见
+const maybeE2E = fs.existsSync(BIN) ? describe : describe.skip;
 
 function makeDoc() {
   return {
@@ -42,7 +44,7 @@ describe('parseCliArgs', () => {
   });
 });
 
-describe('CLI e2e', () => {
+maybeE2E('CLI e2e', () => {
   it('配置文件驱动全流程 + 二次运行命中缓存', () => {
     const root = fs.mkdtempSync(join(os.tmpdir(), 'cli-'));
     const source = join(root, 'docs.json');
@@ -51,12 +53,12 @@ describe('CLI e2e', () => {
       join(root, 'openapi-client.config.ts'),
       `export default { docsUrl: ${JSON.stringify(source)} };\n`,
     );
-    const first = spawnSync('node', [BIN], { cwd: root, encoding: 'utf8' });
+    const first = spawnSync('node', [BIN], { cwd: root, encoding: 'utf8', timeout: 30000 });
     expect(first.status).toBe(0);
     expect(first.stdout).toContain('docs updated');
     expect(fs.readFileSync(join(root, 'src/api/openapi.json'), 'utf8')).toContain('pets_get');
     expect(fs.readFileSync(join(root, 'src/api/openapi.ts'), 'utf8')).toContain('export interface OperationMethods');
-    const second = spawnSync('node', [BIN], { cwd: root, encoding: 'utf8' });
+    const second = spawnSync('node', [BIN], { cwd: root, encoding: 'utf8', timeout: 30000 });
     expect(second.status).toBe(0);
     expect(second.stdout).toContain('types skipped');
     fs.rmSync(root, { recursive: true, force: true });
@@ -66,9 +68,9 @@ describe('CLI e2e', () => {
     const root = fs.mkdtempSync(join(os.tmpdir(), 'cli-'));
     const source = join(root, 'docs.json');
     fs.writeFileSync(source, JSON.stringify(makeDoc()));
-    const first = spawnSync('node', [BIN, '--docs-url', source], { cwd: root, encoding: 'utf8' });
+    const first = spawnSync('node', [BIN, '--docs-url', source], { cwd: root, encoding: 'utf8', timeout: 30000 });
     expect(first.status).toBe(0);
-    const second = spawnSync('node', [BIN, '--docs-url', source, '--force'], { cwd: root, encoding: 'utf8' });
+    const second = spawnSync('node', [BIN, '--docs-url', source, '--force'], { cwd: root, encoding: 'utf8', timeout: 30000 });
     expect(second.status).toBe(0);
     expect(second.stdout).toContain('types unchanged'); // force 重跑 typegen，产物一致故不写盘
     fs.rmSync(root, { recursive: true, force: true });
@@ -76,7 +78,7 @@ describe('CLI e2e', () => {
 
   it('无配置且无 --docs-url → 退出码 1 与 stderr 提示', () => {
     const root = fs.mkdtempSync(join(os.tmpdir(), 'cli-'));
-    const run = spawnSync('node', [BIN], { cwd: root, encoding: 'utf8' });
+    const run = spawnSync('node', [BIN], { cwd: root, encoding: 'utf8', timeout: 30000 });
     expect(run.status).toBe(1);
     expect(run.stderr).toContain('docsUrl');
     fs.rmSync(root, { recursive: true, force: true });
