@@ -46,7 +46,7 @@ max openapi-client        # 传 update 参数也可（max openapi-client update�
 
 ## 用法二：独立 CLI（不依赖 umi）
 
-命令：`ocapi`（缩写），完整名 `openapi-client` / `openapi-client-axios` 等价。本地调试可用 `node node_modules/umi-plugin-openapi-client-axios/bin/openapi-client.js`，安装依赖后也可 `pnpm exec ocapi`。
+命令：`ocapi`。本地调试可用 `node node_modules/umi-plugin-openapi-client-axios/bin/openapi-client.js`，安装依赖后也可 `pnpm exec ocapi`。
 
 在项目根目录放 `openapi-client.config.ts`（可选）：
 

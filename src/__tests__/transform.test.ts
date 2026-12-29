@@ -1,6 +1,8 @@
 import { pathToOperationId, transformDocument } from '../transform';
 
-function makeDoc() {
+// 返回 any：transformDocument 会在 doc 上动态写入 operationId/parameters，
+// 窄字面量类型会让断言报 TS2339
+function makeDoc(): any {
   return {
     openapi: '3.0.0',
     info: { title: 't', version: '1' },

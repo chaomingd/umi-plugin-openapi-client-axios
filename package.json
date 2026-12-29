@@ -11,8 +11,6 @@
     "bin"
   ],
   "bin": {
-    "openapi-client-axios": "bin/openapi-client.js",
-    "openapi-client": "bin/openapi-client.js",
     "ocapi": "bin/openapi-client.js"
   },
   "main": "dist/cjs/index.js",
