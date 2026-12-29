@@ -23,18 +23,20 @@
   "scripts": {
     "dev": "father dev",
     "build": "father build",
-    "test": "vitest run"
+    "test": "jest --passWithNoTests"
   },
   "dependencies": {
     "openapi-client-axios": "^7.9.1",
     "openapi-client-axios-typegen": "^7.8.0"
   },
   "devDependencies": {
+    "@types/jest": "^29",
     "@types/node": "^18.15.11",
     "axios": "^1.7.0",
     "father": "^4.1.8",
+    "jest": "^29",
+    "jest-environment-jsdom": "^29",
     "typescript": "^5.0.3",
-    "umi": "^4.7.50",
-    "vitest": "^3.0.0"
+    "umi": "^4.7.50"
   }
 }

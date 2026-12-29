@@ -1,7 +1,6 @@
 import fs from 'fs';
 import os from 'os';
 import { join } from 'path';
-import { afterEach, beforeEach, expect, it } from 'vitest';
 import { ensureGitignored } from '../gitignore';
 
 let root: string;
