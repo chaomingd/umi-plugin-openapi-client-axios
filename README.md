@@ -28,6 +28,32 @@ dev/build 启动时自动执行：下载（内容不变则跳过）→ transform
 
 手动强制刷新：`max openapi-client`（传 `update` 参数也可）。
 
+## 独立 CLI（不依赖 umi）
+
+除 umi 插件外，也可作为独立命令行工具使用。在项目根目录放 `openapi-client.config.ts`：
+
+```ts
+import { defineConfig } from 'umi-plugin-openapi-client-axios/config';
+
+export default defineConfig({
+  docsUrl: 'http://host:5200/api-docs.json', // http(s):// 或本地路径
+  // docsPath: 'src/api/openapi.json',
+  // typesPath: 'src/api/openapi.ts',
+  // transform: true,
+});
+```
+
+执行（本地调试用 `node node_modules/umi-plugin-openapi-client-axios/bin/openapi-client.js`，全局/依赖安装后可直接 `openapi-client`）：
+
+```bash
+openapi-client            # 读取配置执行，产物自动登记 .gitignore
+openapi-client --force    # 无视缓存强制重跑
+openapi-client --docs-url http://host:5200/api-docs.json --no-transform
+openapi-client --help
+```
+
+命令行参数优先于配置文件；无配置文件时必须用 `--docs-url`。
+
 ## 使用
 
 ```ts
