@@ -53,5 +53,8 @@
     "jest-environment-jsdom": "^29",
     "typescript": "^5.0.3",
     "umi": "^4.7.50"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org"
   }
 }
