@@ -80,4 +80,9 @@ describe('transformDocument', () => {
     const doc = { openapi: '3.0.0', info: { title: 't', version: '1' } };
     expect(transformDocument(doc)).toBe(doc);
   });
+
+  it('对已转换文档幂等', () => {
+    const once = transformDocument(makeDoc());
+    expect(transformDocument(structuredClone(once))).toEqual(once);
+  });
 });
