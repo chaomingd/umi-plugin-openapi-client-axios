@@ -49,16 +49,10 @@ export function createOpenAPIClient(
     client.interceptors.request.use(interceptor as any);
   });
   responseInterceptors.forEach(({ onFulfilled, onRejected }) => {
-    client.interceptors.response.use(
-      ((response: AxiosResponse) => {
-        const handled = onFulfilled ? onFulfilled(response) : response;
-        return withResponse ? handled : (handled as AxiosResponse).data;
-      }) as any,
-      onRejected,
-    );
+    client.interceptors.response.use(onFulfilled as any, onRejected);
   });
-  if (!responseInterceptors.length && !withResponse) {
-    client.interceptors.response.use(((response: AxiosResponse) => response.data) as any);
+  if (!withResponse) {
+    client.interceptors.response.use((response: AxiosResponse) => response.data);
   }
   return client as unknown as OpenAPIClient<AnyObject, AnyObject>;
 }
