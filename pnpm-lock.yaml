@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      axios:
+        specifier: ^1.23.0
+        version: 1.23.0
+      js-yaml:
+        specifier: ^4.3.3
+        version: 4.3.3
       openapi-client-axios:
         specifier: ^7.9.1
         version: 7.9.1(axios@1.23.0)(js-yaml@4.3.3)
@@ -21,9 +27,6 @@ importers:
       '@types/node':
         specifier: ^18.15.11
         version: 18.19.130
-      axios:
-        specifier: ^1.7.0
-        version: 1.23.0
       father:
         specifier: ^4.1.8
         version: 4.6.45(@babel/core@7.29.21)(@types/node@18.19.130)(less-loader@12.3.3(less@4.9.1)(webpack@5.114.5(lightningcss@1.22.1)(postcss@8.5.35)))(less@4.9.1)(postcss@8.5.35)(resolve-url-loader@5.0.0)(sass-loader@16.0.8(sass@1.54.0)(webpack@5.114.5(lightningcss@1.22.1)(postcss@8.5.35)))(sass@1.54.0)(styled-components@6.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(styled-jsx@5.1.7(@babel/core@7.29.21)(react@18.3.1))(type-fest@0.21.3)(webpack@5.114.5(lightningcss@1.22.1)(postcss@8.5.35))
