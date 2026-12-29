@@ -55,6 +55,10 @@ openapiClient: {
 - docsUrl 未配置 → 插件不激活，仅提示。
 - 远端下载失败 / 本地路径不存在 / json 解析失败 → 明确报错并中断启动（不静默降级，避免覆盖或丢失本地文件）。
 
+### .gitignore 自动登记
+
+插件激活且完成首次生成后，确保 docsPath 与 typesPath 已登记在项目 `.gitignore` 中（逐条检查，缺失则追加，注释标记来源）；项目无 `.gitignore` 时静默跳过，不自动创建。docsPath 若与 docsUrl 本地路径同文件（无转换输出场景）则跳过该条。
+
 ## 运行时
 
 包根导出：
@@ -87,6 +91,6 @@ createOpenAPIClient(definition, {
 ## 验收标准
 
 1. 在 umi4 项目中配置 `docsUrl`（远端与本地路径两种形态）后 `dev`，`docsPath` / `typesPath` 自动生成，内容与 utest-pro-agent 手工链路产物一致（transform 后 operationId、参数下沉行为相同）。
-2. 二次启动（文档未变）不再重新生成。
+2. 二次启动（文档未变）不再重新生成；生成的 docsPath / typesPath 自动出现在项目 `.gitignore` 中。
 3. `max openapi-client update` 强制刷新成功。
 4. 应用以 `createOpenAPIClient` 替换 utest-pro-agent 中手写 `createClient`，拦截器行为等价。
