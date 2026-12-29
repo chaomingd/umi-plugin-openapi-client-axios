@@ -1,14 +1,8 @@
 import { resolve } from 'path';
 import type { IApi } from 'umi';
 import { ensureGitignored } from './gitignore';
+import type { OpenapiClientConfig } from './config';
 import { runPipeline } from './pipeline';
-
-interface OpenapiClientConfig {
-  docsUrl: string;
-  docsPath?: string;
-  typesPath?: string;
-  transform?: boolean;
-}
 
 export default (api: IApi) => {
   api.describe({

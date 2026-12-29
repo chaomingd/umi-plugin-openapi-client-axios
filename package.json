@@ -21,6 +21,11 @@
       "types": "./dist/cjs/client.d.ts",
       "require": "./dist/cjs/client.js",
       "default": "./dist/cjs/client.js"
+    },
+    "./config": {
+      "types": "./dist/cjs/config.d.ts",
+      "require": "./dist/cjs/config.js",
+      "default": "./dist/cjs/config.js"
     }
   },
   "scripts": {
