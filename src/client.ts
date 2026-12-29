@@ -57,6 +57,9 @@ export function createOpenAPIClient(
       onRejected,
     );
   });
+  if (!responseInterceptors.length && !withResponse) {
+    client.interceptors.response.use(((response: AxiosResponse) => response.data) as any);
+  }
   return client as unknown as OpenAPIClient<AnyObject, AnyObject>;
 }
 
