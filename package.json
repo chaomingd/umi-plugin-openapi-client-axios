@@ -1,5 +1,6 @@
 {
   "name": "umi-plugin-openapi-client-axios",
+  "description": "umi4 插件 + 独立 CLI：OpenAPI 接口文档下载/转换/类型生成与 openapi-client-axios 客户端工厂",
   "version": "0.0.1",
   "author": "zengchaoming <997763513@qq.com>",
   "license": "MIT",
@@ -52,6 +53,5 @@
     "jest-environment-jsdom": "^29",
     "typescript": "^5.0.3",
     "umi": "^4.7.50"
-  },
-  "description": "umi4 插件 + 独立 CLI：OpenAPI 接口文档下载/转换/类型生成与 openapi-client-axios 客户端工厂"
+  }
 }
