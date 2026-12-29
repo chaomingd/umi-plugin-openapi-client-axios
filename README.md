@@ -2,6 +2,8 @@
 
 一条配置为 umi4 项目集成 openapi-client-axios：自动下载/转换接口文档并生成类型，提供客户端工厂。
 
+要求 Node >= 18（构建期管线使用全局 `fetch`）。
+
 ## 安装
 
 ```bash
@@ -18,8 +20,6 @@ openapiClient: {
   docsUrl: 'http://host:5200/api-docs.json',
   // docsPath: 'src/api/openapi.json',   // 默认
   // typesPath: 'src/api/openapi.ts',   // 默认
-  server: { url: `${BASE_URL}api/v2` },
-  // axiosConfigDefaults: { adapter: 'fetch' },
   // transform: true,  // operationId 重写 / path 参数下沉 / 清理 examples
 },
 ```

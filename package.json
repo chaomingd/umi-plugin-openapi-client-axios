@@ -3,6 +3,9 @@
   "version": "0.0.1",
   "author": "zengchaoming <997763513@qq.com>",
   "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "files": [
     "dist"
   ],

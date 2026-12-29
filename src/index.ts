@@ -7,8 +7,6 @@ interface OpenapiClientConfig {
   docsUrl: string;
   docsPath?: string;
   typesPath?: string;
-  server?: object;
-  axiosConfigDefaults?: object;
   transform?: boolean;
 }
 
@@ -21,8 +19,6 @@ export default (api: IApi) => {
           docsUrl: Joi.string().required(),
           docsPath: Joi.string(),
           typesPath: Joi.string(),
-          server: Joi.object(),
-          axiosConfigDefaults: Joi.object(),
           transform: Joi.boolean(),
         }).unknown(),
     },
